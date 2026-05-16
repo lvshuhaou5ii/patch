@@ -1,0 +1,19 @@
+// patch.rc
+#include <winuser.h>
+
+// 1 代表 RT_MANIFEST，把 UAC 清单作为资源嵌入
+1 24 MOVEABLE PURE
+{
+    "<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?>"
+    "<assembly xmlns=""urn:schemas-microsoft-com:asm.v1"" manifestVersion=""1.0"">"
+    "  <assemblyIdentity version=""2.5.9.0"" processorArchitecture=""X86"" name=""GNU.Patch"" type=""win32""/>"
+    "  <trustInfo xmlns=""urn:schemas-microsoft-com:asm.v3"">"
+    "    <security>"
+    "      <requestedPrivileges>"
+    "        <!-- asInvoker 表示跟随父进程权限，绝对不主动弹 UAC 盾牌 -->"
+    "        <requestedExecutionLevel level=""asInvoker"" uiAccess=""false""/>"
+    "      </requestedPrivileges>"
+    "    </security>"
+    "  </trustInfo>"
+    "</assembly>"
+}
